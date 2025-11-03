@@ -1,4 +1,4 @@
-package com.example.todolist;
+package com.example.todolist.Fragments;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
@@ -15,6 +15,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.todolist.Adapters.TaskAdapter;
+import com.example.todolist.R;
+import com.example.todolist.Models.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.text.SimpleDateFormat;
@@ -22,16 +25,16 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
-public class pendingFragment extends Fragment {
+public class PendingFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private TaskAdapter adapter;
-    private ArrayList<task> taskList = new ArrayList<>();
+    private ArrayList<Task> taskList = new ArrayList<>();
 
     private FloatingActionButton fabAdd;
 
 
-    public static ArrayList<task> completedTasks = new ArrayList<>();
+    public static ArrayList<Task> completedTasks = new ArrayList<>();
 
     @Nullable
     @Override
@@ -47,12 +50,12 @@ public class pendingFragment extends Fragment {
 
         adapter = new TaskAdapter(taskList, new TaskAdapter.OnTaskCompleteListener() {
             @Override
-            public void onTaskCompleted(task completedTask) {
+            public void onTaskCompleted(Task completedTask) {
 
                 completedTasks.add(completedTask);
 
 
-                completedFragment frag = (completedFragment) requireActivity()
+                CompletedFragment frag = (CompletedFragment) requireActivity()
                         .getSupportFragmentManager()
                         .findFragmentByTag("android:switcher:" + R.id.viewPager + ":1");
                 if (frag != null) frag.refreshList();
@@ -71,10 +74,10 @@ public class pendingFragment extends Fragment {
 
     private void showAddTaskDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-        builder.setTitle("Add Task");
+        builder.setTitle(getString(R.string.add_task_title));
 
         final EditText input = new EditText(getContext());
-        input.setHint("Enter Task Name");
+        input.setHint(getString(R.string.enter_task_name_hint));
         input.setInputType(InputType.TYPE_CLASS_TEXT);
         builder.setView(input);
 
@@ -83,7 +86,7 @@ public class pendingFragment extends Fragment {
             if (!title.isEmpty()) {
                 String dateTime = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault())
                         .format(new Date());
-                task newTask = new task(title, dateTime);
+                Task newTask = new Task(title, dateTime);
                 taskList.add(newTask);
                 adapter.notifyItemInserted(taskList.size() - 1);
             } else {

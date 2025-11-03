@@ -1,11 +1,11 @@
-package com.example.todolist;
+package com.example.todolist.Models;
 
-public class task {
+public class Task {
 
     private String title;
     private String dateTime;
 
-    public task(String title, String dateTime){
+    public Task(String title, String dateTime){
         this.title = title;
         this.dateTime = dateTime;
     }

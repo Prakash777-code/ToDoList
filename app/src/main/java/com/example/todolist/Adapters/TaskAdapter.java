@@ -1,4 +1,4 @@
-package com.example.todolist;
+package com.example.todolist.Adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,18 +9,21 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.todolist.R;
+import com.example.todolist.Models.Task;
+
 import java.util.ArrayList;
 
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
-    private ArrayList<task> taskList;
+    private ArrayList<Task> taskList;
     private OnTaskCompleteListener listener;
 
     public interface OnTaskCompleteListener {
-        void onTaskCompleted(task completedTask);
+        void onTaskCompleted(Task completedTask);
     }
 
-    public TaskAdapter(ArrayList<task> taskList, OnTaskCompleteListener listener) {
+    public TaskAdapter(ArrayList<Task> taskList, OnTaskCompleteListener listener) {
         this.taskList = taskList != null ? taskList : new ArrayList<>();
         this.listener = listener;
     }
@@ -39,7 +42,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         int pos = holder.getAdapterPosition();
         if (pos == RecyclerView.NO_POSITION) return;
 
-        task t = taskList.get(pos);
+        Task t = taskList.get(pos);
         holder.txtTitle.setText(t.getTitle());
         holder.txtDateTime.setText(t.getDateTime());
 
@@ -52,7 +55,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             holder.btnComplete.setOnClickListener(v -> {
                 int currentPos = holder.getAdapterPosition();
                 if (currentPos == RecyclerView.NO_POSITION) return;
-                task current = taskList.get(currentPos);
+                Task current = taskList.get(currentPos);
 
 
                 listener.onTaskCompleted(current);

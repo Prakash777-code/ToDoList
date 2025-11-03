@@ -1,13 +1,16 @@
-package com.example.todolist;
+package com.example.todolist.Adapters;
+import com.example.todolist.Utils.AppConstant;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
-public  class viewPagerAdapter extends FragmentPagerAdapter {
-    public viewPagerAdapter(@NonNull FragmentManager fm) {
+import com.example.todolist.Fragments.CompletedFragment;
+import com.example.todolist.Fragments.PendingFragment;
+
+public  class ViewPagerAdapter extends FragmentPagerAdapter {
+    public ViewPagerAdapter(@NonNull FragmentManager fm) {
         super(fm);
     }
 
@@ -15,9 +18,9 @@ public  class viewPagerAdapter extends FragmentPagerAdapter {
     @Override
     public Fragment getItem(int position) {
         if(position == 0){
-            return new pendingFragment();
+            return new PendingFragment();
         } else {
-            return new completedFragment();
+            return new CompletedFragment();
         }
     }
 
@@ -29,10 +32,10 @@ public  class viewPagerAdapter extends FragmentPagerAdapter {
     @Override
     public CharSequence getPageTitle(int position) {
         if(position == 0){
-            return "Tasks";
+            return AppConstant.TabTask;
         }
         else {
-            return "Completed";
+            return AppConstant.TabCompleted;
         }
     }
 };
